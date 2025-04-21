@@ -33,6 +33,8 @@ function draw() {
     drawingContext.fillRect(currentCords.x, currentCords.y, size, size);
 }
 
+// For 60 FPS we need rerender each 16.6 ms!
+// average time diff between keypress and keyup is 100ms - like a ping
 
 setInterval(() => {
     update();
