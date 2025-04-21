@@ -2,31 +2,32 @@ let drawingContext = document.getElementById("gameCanvas").getContext("2d");
 let fieldHeight = 400;
 let fieldWidth = 500;
 
+let speed = 5;
 let block = {
-    x: 50, y: 50, size: 30, speed: 5
+    x: 50, y: 50, size: 30
 };
 
-let keys = {
+let pressedKeys = {
     ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false
 };
 
-document.addEventListener("keydown", (e) => {
-    if (e.key in keys) {
-        keys[e.key] = true
+document.addEventListener("keydown", (event) => {
+    if (event.key in pressedKeys) {
+        pressedKeys[event.key] = true
     }
 });
 
-document.addEventListener("keyup", (e) => {
-    if (e.key in keys) {
-        keys[e.key] = false
+document.addEventListener("keyup", (event) => {
+    if (event.key in pressedKeys) {
+        pressedKeys[event.key] = false
     }
 });
 
 function update() {
-    if (keys.ArrowUp && block.y > 0) block.y -= block.speed;
-    if (keys.ArrowDown && block.y < fieldHeight - block.size) block.y += block.speed;
-    if (keys.ArrowLeft && block.x > 0) block.x -= block.speed;
-    if (keys.ArrowRight && block.x < fieldWidth - block.size) block.x += block.speed;
+    if (pressedKeys.ArrowUp && block.y > 0) block.y -= speed;
+    if (pressedKeys.ArrowDown && block.y < fieldHeight - block.size) block.y += speed;
+    if (pressedKeys.ArrowLeft && block.x > 0) block.x -= speed;
+    if (pressedKeys.ArrowRight && block.x < fieldWidth - block.size) block.x += speed;
 }
 
 function draw() {
