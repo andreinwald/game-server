@@ -1,5 +1,4 @@
-const FPS = 60;
-let speed = 500 / FPS;
+let speed = 5;
 
 let drawingContext = document.getElementById("gameCanvas").getContext("2d");
 let fieldHeight = 400;
@@ -10,33 +9,38 @@ let currentCords = {
     x: 50, y: 50
 };
 
-let pressedKeys = {};
+let capturedKeys = {};
+let keysFromServer = {};
 
 document.addEventListener("keydown", (event) => {
-    pressedKeys[event.key] = true
+    capturedKeys[event.key] = true
 });
 
 document.addEventListener("keyup", (event) => {
-    pressedKeys[event.key] = false
+    capturedKeys[event.key] = false
 });
 
-function update() {
-    if (pressedKeys.ArrowUp && currentCords.y > 0) currentCords.y -= speed;
-    if (pressedKeys.ArrowDown && currentCords.y < fieldHeight - size) currentCords.y += speed;
-    if (pressedKeys.ArrowLeft && currentCords.x > 0) currentCords.x -= speed;
-    if (pressedKeys.ArrowRight && currentCords.x < fieldWidth - size) currentCords.x += speed;
+function updateCoords() {
+    if (keysFromServer.ArrowUp && currentCords.y > 0) currentCords.y -= speed;
+    if (keysFromServer.ArrowDown && currentCords.y < fieldHeight - size) currentCords.y += speed;
+    if (keysFromServer.ArrowLeft && currentCords.x > 0) currentCords.x -= speed;
+    if (keysFromServer.ArrowRight && currentCords.x < fieldWidth - size) currentCords.x += speed;
 }
 
 function draw() {
     drawingContext.clearRect(0, 0, fieldWidth, fieldHeight);
     drawingContext.fillStyle = "blue";
     drawingContext.fillRect(currentCords.x, currentCords.y, size, size);
+    requestAnimationFrame(draw);
 }
+
+draw();
 
 // For 60 FPS we need rerender each 16.6 ms!
 // average time diff between keypress and keyup is 100ms - like a ping
 
+
 setInterval(() => {
-    update();
-    draw();
-}, 1000 / FPS);
+    keysFromServer = {...capturedKeys};
+    updateCoords();
+}, 50);
