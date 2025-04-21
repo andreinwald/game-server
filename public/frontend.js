@@ -1,45 +1,40 @@
+const FPS = 60;
+let speed = 500 / FPS;
+
 let drawingContext = document.getElementById("gameCanvas").getContext("2d");
 let fieldHeight = 400;
 let fieldWidth = 500;
 
-let speed = 5;
-let block = {
-    x: 50, y: 50, size: 30
+let size = 30;
+let currentCords = {
+    x: 50, y: 50
 };
 
-let pressedKeys = {
-    ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false
-};
+let pressedKeys = {};
 
 document.addEventListener("keydown", (event) => {
-    if (event.key in pressedKeys) {
-        pressedKeys[event.key] = true
-    }
+    pressedKeys[event.key] = true
 });
 
 document.addEventListener("keyup", (event) => {
-    if (event.key in pressedKeys) {
-        pressedKeys[event.key] = false
-    }
+    pressedKeys[event.key] = false
 });
 
 function update() {
-    if (pressedKeys.ArrowUp && block.y > 0) block.y -= speed;
-    if (pressedKeys.ArrowDown && block.y < fieldHeight - block.size) block.y += speed;
-    if (pressedKeys.ArrowLeft && block.x > 0) block.x -= speed;
-    if (pressedKeys.ArrowRight && block.x < fieldWidth - block.size) block.x += speed;
+    if (pressedKeys.ArrowUp && currentCords.y > 0) currentCords.y -= speed;
+    if (pressedKeys.ArrowDown && currentCords.y < fieldHeight - size) currentCords.y += speed;
+    if (pressedKeys.ArrowLeft && currentCords.x > 0) currentCords.x -= speed;
+    if (pressedKeys.ArrowRight && currentCords.x < fieldWidth - size) currentCords.x += speed;
 }
 
 function draw() {
     drawingContext.clearRect(0, 0, fieldWidth, fieldHeight);
     drawingContext.fillStyle = "blue";
-    drawingContext.fillRect(block.x, block.y, block.size, block.size);
+    drawingContext.fillRect(currentCords.x, currentCords.y, size, size);
 }
 
-function gameLoop() {
+
+setInterval(() => {
     update();
     draw();
-    requestAnimationFrame(gameLoop);
-}
-
-gameLoop();
+}, 1000 / FPS);
