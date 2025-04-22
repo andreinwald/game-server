@@ -1,5 +1,9 @@
 {
+  "type": "module",
   "scripts": {
-    "start": "npx http-server public"
+    "start": "concurrently \"node backend/server.js\" \"npx http-server public\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
   }
 }

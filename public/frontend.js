@@ -1,4 +1,3 @@
-
 let drawingContext = document.getElementById("gameCanvas").getContext("2d");
 let fieldHeight = 400;
 let fieldWidth = 500;
@@ -21,6 +20,7 @@ document.addEventListener("keyup", (event) => {
 });
 
 const SPEED_PER_MS = 0.03;
+
 function updateCoords() {
     let keyHandlers = {
         'ArrowUp': (pressedMs) => currentCords.y -= SPEED_PER_MS * pressedMs,
@@ -67,3 +67,8 @@ draw();
 setInterval(() => {
     updateCoords();
 }, 50);
+
+fetch('http://localhost:3000/process_keys', {
+    method: 'POST',
+    body: JSON.stringify({hello: 'there'})
+});
