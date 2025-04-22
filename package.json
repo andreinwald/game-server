@@ -1,2 +1,5 @@
 {
+  "scripts": {
+    "start": "npx http-server public"
+  }
 }

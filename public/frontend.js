@@ -1,4 +1,3 @@
-let speed = 5;
 
 let drawingContext = document.getElementById("gameCanvas").getContext("2d");
 let fieldHeight = 400;
@@ -6,25 +5,50 @@ let fieldWidth = 500;
 
 let size = 30;
 let currentCords = {
-    x: 50, y: 50
+    x: 50, y: 300
 };
 
 let capturedKeys = {};
-let keysFromServer = {};
 
 document.addEventListener("keydown", (event) => {
-    capturedKeys[event.key] = true
+    if (!capturedKeys[event.key]) {
+        capturedKeys[event.key] = performance.now();
+    }
 });
 
 document.addEventListener("keyup", (event) => {
     capturedKeys[event.key] = false
 });
 
+const SPEED_PER_MS = 0.03;
 function updateCoords() {
-    if (keysFromServer.ArrowUp && currentCords.y > 0) currentCords.y -= speed;
-    if (keysFromServer.ArrowDown && currentCords.y < fieldHeight - size) currentCords.y += speed;
-    if (keysFromServer.ArrowLeft && currentCords.x > 0) currentCords.x -= speed;
-    if (keysFromServer.ArrowRight && currentCords.x < fieldWidth - size) currentCords.x += speed;
+    let keyHandlers = {
+        'ArrowUp': (pressedMs) => currentCords.y -= SPEED_PER_MS * pressedMs,
+        'ArrowDown': (pressedMs) => currentCords.y += SPEED_PER_MS * pressedMs,
+        'ArrowLeft': (pressedMs) => currentCords.x -= SPEED_PER_MS * pressedMs,
+        'ArrowRight': (pressedMs) => currentCords.x += SPEED_PER_MS * pressedMs,
+    };
+    let timeNow = performance.now();
+    for (let key in keyHandlers) {
+        if (!capturedKeys[key]) {
+            continue;
+        }
+        let diff = timeNow - capturedKeys[key];
+        keyHandlers[key](diff);
+    }
+
+    if (currentCords.y < 0) {
+        currentCords.y = 0;
+    }
+    if (currentCords.x < 0) {
+        currentCords.x = 0;
+    }
+    if (currentCords.y > fieldHeight - size) {
+        currentCords.y = fieldHeight - size;
+    }
+    if (currentCords.x > fieldWidth - size) {
+        currentCords.x = fieldWidth - size;
+    }
 }
 
 function draw() {
@@ -41,6 +65,5 @@ draw();
 
 
 setInterval(() => {
-    keysFromServer = {...capturedKeys};
     updateCoords();
 }, 50);

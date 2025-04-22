@@ -1,3 +1,3 @@
 ```shell
-npx http-server public
+npm run start
 ```
